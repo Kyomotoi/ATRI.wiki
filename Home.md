@@ -12,4 +12,4 @@
 
 - [部署](install)
 
-- [功能列表](docs/func/index.md)
+- [使用方法](using)
