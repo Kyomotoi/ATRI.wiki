@@ -8,8 +8,8 @@
 
 ## 引导
 
-- [一切的开始](docs/start.md)
+- [一切的开始](start)
 
-- [部署](docs/init.md)
+- [部署](install)
 
 - [功能列表](docs/func/index.md)
