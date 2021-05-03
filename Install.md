@@ -118,3 +118,5 @@ ATRI | 04-28 23:47:31 | INFO nonebot.drivers.fastapi >> WebSocket Connection fro
 ```
 到这里如果一切 OK，你应该会收到机器人给你回复了`I
 'm fine.`这一历史性的对话标志着你已经成功地运行ATRI！
+
+接下来请移步至[使用方法](func)
