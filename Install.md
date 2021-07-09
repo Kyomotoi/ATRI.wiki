@@ -20,17 +20,16 @@
 以下以 **gocqhttp** 作为示范，同时也非常推荐使用。真正的轻量、原生、跨平台。
 
 首先，请参照如下配置`gocqhttp`：
+
+> 在此之前，我希望你去了解一下[YAML规范](https://www.runoob.com/w3cnote/yaml-intro.html)
+
 - account
     - uin：QQ号
     - password QQ号密码
     - 其它原样
-- message
-    - post-format：改为`array`
 - servers
-    - http
-        - port：改为`20001`
     - ws-reverse
-        - disabled：改为`true`
+        - disabled：改为`false`
         - universal：改为`ws://127.0.0.1:20000/cqhttp/ws`
 
 填写完毕后千万别忘记保存~★
@@ -50,28 +49,11 @@
     session_expire_timeout: 0.6  #命令等待失效时间，单位小时
     session_exciting_time: 60  #命令冷却时间，单位秒
 
-  NetworkPost:
-    host: "127.0.0.1"  #Http上报 HOST
-    port: 20001  #Http上报 PORT
-
-  AdminPage:
-    host: "127.0.0.1"
-    port: 20002
-
-  NsfwCheck:  #详细参考：https://github.com/EugenCepoi/nsfw_api
-    enabled: false  #是否启用涩图检测
-    passing_rate: 0.8  #通过机率，限制一位小数
-    host: "127.0.0.1"  #API上报 HOST
-    port: 20003  #API上报 PORT
-
   SauceNAO:
     key: ""  #SauceNao搜图所需key，此处申请：https://saucenao.com/
   ```
   其中：
   - **BotSelfConfig**为机器人主体设置
-  - **NetWorkPost**为供进行Post协议端设置
-  - **AdminPage**为后期计划的管理页面设置（未写）
-  - **NsfwCheck**为鉴黄设置
   - **SauceNao**为搜图设置
   
   对于他们详细配置请查阅上面的注释。
@@ -82,6 +64,10 @@
 > step.1 pip install -r requirements.txt<br>
 > step.2 python main.py<br>
 > step.3 启动OneBot协议端
+
+> 由于 requirements 是由bot生成的，可能会缺少部分模块<br>
+> 当出现提示：ImportError: No module named 'xxx'<br>
+> 请使用：pip install xxx 以补全模块
 
 当看见如下内容：
 ```log
@@ -103,7 +89,7 @@ ATRI | 04-28 23:47:31 | INFO nonebot.drivers.fastapi >> WebSocket Connection fro
 然后退出本线程，请放心，本线程会一直活在后台，除非发生不可抗力。
 - 启动`gocqhttp`
     - 使用`screen`创建一个新线程
-    - 在目标文件下键入`go-cqhttp`
+    - 在目标文件下键入`./go-cqhttp`
 
 当看见如下内容：
 ```log
@@ -119,4 +105,4 @@ ATRI | 04-28 23:47:31 | INFO nonebot.drivers.fastapi >> WebSocket Connection fro
 到这里如果一切 OK，你应该会收到机器人给你回复了`I
 'm fine.`这一历史性的对话标志着你已经成功地运行ATRI！
 
-接下来请移步至[使用方法](func)
+接下来请移步至[使用方法](Function)
